@@ -63,11 +63,11 @@ def get_pyam_channel_name():
         progress = time_in_cycle / OPEN_DURATION_MS
 
         thresholds = [
-            (12 / 65, "🟩🟩🟩🟩🟩"),
-            (24 / 65, "🟩🟩🟩🟩⬜"),
-            (36 / 65, "🟩🟩🟩⬜⬜"),
-            (48 / 65, "🟩🟩⬜⬜⬜"),
-            (60 / 65, "🟩⬜⬜⬜⬜"),
+            (12 / 65, "🟩🟩🟩🟩🟩-OPEN"),
+            (24 / 65, "🟩🟩🟩🟩⬜-OPEN"),
+            (36 / 65, "🟩🟩🟩⬜⬜-OPEN"),
+            (48 / 65, "🟩🟩⬜⬜⬜-OPEN"),
+            (60 / 65, "🟩⬜⬜⬜⬜-OPEN"),
             (1.0,     "⬜⬜⬜⬜⬜"),
         ]
 
@@ -79,11 +79,11 @@ def get_pyam_channel_name():
         ) / CLOSE_DURATION_MS
 
         thresholds = [
-            (1 / 5, "🟥🟥🟥🟥🟥"),
-            (2 / 5, "🟩🟥🟥🟥🟥"),
-            (3 / 5, "🟩🟩🟥🟥🟥"),
-            (4 / 5, "🟩🟩🟩🟥🟥"),
-            (1.0,   "🟩🟩🟩🟩🟥"),
+            (1 / 5, "🟥🟥🟥🟥🟥-CLOSED"),
+            (2 / 5, "🟩🟥🟥🟥🟥-CLOSED"),
+            (3 / 5, "🟩🟩🟥🟥🟥-CLOSED"),
+            (4 / 5, "🟩🟩🟩🟥🟥-CLOSED"),
+            (1.0,   "🟩🟩🟩🟩🟥-CLOSED"),
         ]
 
     for threshold, lights in thresholds:
