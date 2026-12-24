@@ -31,6 +31,12 @@ DESIGN_ONLINE_MS = DESIGN_ONLINE_MIN * 60 * 1000
 
 CYCLE_DURATION_MS = DESIGN_CYCLE_MIN * 60 * 1000 + CYCLE_DRIFT_MS
 
+# Original timestamp from app.js
+INITIAL_OPEN_TIME = datetime.fromisoformat(
+    "2026-12-23T19:49:17.924-04:00"
+)
+
+
 # Match JavaScript Math.round()
 OPEN_DURATION_MS = math.floor(
     CYCLE_DURATION_MS * DESIGN_ONLINE_MS /
@@ -39,10 +45,6 @@ OPEN_DURATION_MS = math.floor(
 
 CLOSE_DURATION_MS = CYCLE_DURATION_MS - OPEN_DURATION_MS
 
-# Original timestamp from app.js
-INITIAL_OPEN_TIME = datetime.fromisoformat(
-    "2026-11-12T15:01:40.977-04:00"
-)
 
 # Function to change the channel name based on PYAM status
 def get_pyam_channel_name():
