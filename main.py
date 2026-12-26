@@ -218,14 +218,13 @@ def create_schedule_embed(intervals, days, page):
         ) + 1
 
         if period["status"] == "ONLINE":
-            status_label = "🟢"
+            status_label = "🟢 "
         else:
-            status_label = "🔴"
+            status_label = "🔴 "
 
         start_timestamp = int(period["start"].timestamp())
         schedule_lines.append(
-            f"**Cycle {cycle_number} · {status_label}**\n"
-            f"<t:{start_timestamp}:f>"
+            f"**Cycle {cycle_number} · {status_label}<t:{start_timestamp}:f>**"
         )
 
     embed.description += "\n\n".join(schedule_lines) or "No schedule periods found."
