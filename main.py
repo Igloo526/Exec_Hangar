@@ -218,9 +218,9 @@ def create_schedule_embed(intervals, days, page):
         ) + 1
 
         if period["status"] == "ONLINE":
-            status_label = "🟢 Online"
+            status_label = "🟢"
         else:
-            status_label = "🔴 Offline"
+            status_label = "🔴"
 
         start_timestamp = int(period["start"].timestamp())
         schedule_lines.append(
