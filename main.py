@@ -195,79 +195,40 @@ SCHEDULE_PAGE_SIZE = 20
 
 
 def create_schedule_embed(intervals, days, page):
-
-    total_pages = max(
-        1,
-        math.ceil(len(intervals) / SCHEDULE_PAGE_SIZE)
-    )
-
+    total_pages = max(1, math.ceil(len(intervals) / SCHEDULE_PAGE_SIZE))
     start_index = page * SCHEDULE_PAGE_SIZE
-
-    page_intervals = intervals[
-        start_index:start_index + SCHEDULE_PAGE_SIZE
-    ]
+    page_intervals = intervals[start_index:start_index + SCHEDULE_PAGE_SIZE]
 
     embed = discord.Embed(
         title="PYAM Hangar Schedule",
         description=(
-            f"Next **{days} days** | "
-            f"Page {page + 1}/{total_pages}\n"
-            "Times are displayed in your local timezone."
+            f"Next **{days} days** | Page {page + 1}/{total_pages}\n"
+            "Times are displayed in your local timezone.\n\n"
         ),
         color=discord.Color.blurple()
     )
 
-    cycle_values = []
-    status_values = []
-    time_values = []
-
+    schedule_lines = []
     initial_ms = INITIAL_OPEN_TIME.timestamp() * 1000
 
     for period in page_intervals:
-
-        status = period["status"]
-
-        # Calculate the cycle number
         period_ms = period["start"].timestamp() * 1000
-
         cycle_number = math.floor(
             (period_ms - initial_ms) / CYCLE_DURATION_MS
         ) + 1
 
-        # Only display the cycle number on the ONLINE row
-        if status == "ONLINE":
-            cycle_values.append(str(cycle_number))
-            status_values.append("🟢 Online")
+        if period["status"] == "ONLINE":
+            status_label = "🟢 Online"
         else:
-            cycle_values.append("\u200b")
-            status_values.append("🔴 Offline")
+            status_label = "🔴 Offline"
 
-        # Discord automatically converts timestamps
-        # into the viewer's local timezone
         start_timestamp = int(period["start"].timestamp())
-
-        time_values.append(
+        schedule_lines.append(
+            f"**Cycle {cycle_number} · {status_label}**\n"
             f"<t:{start_timestamp}:f>"
         )
 
-    embed.add_field(
-        name="Cycle",
-        value="\n".join(cycle_values) or "\u200b",
-        inline=True
-    )
-
-    embed.add_field(
-        name="Status",
-        value="\n".join(status_values) or "\u200b",
-        inline=True
-    )
-
-    embed.add_field(
-        name="Local Time",
-        value="\n".join(time_values) or "\u200b",
-        inline=True
-    )
-
+    embed.description += "\n\n".join(schedule_lines) or "No schedule periods found."
     return embed
 
 
